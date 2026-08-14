@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { FormEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { GlassShatter } from './GlassShatter'
+import { GlassShatterCanvas } from './GlassShatterCanvas'
 
 type Phase = 'form' | 'shattering' | 'done'
 
@@ -80,12 +80,11 @@ export function SignupWindow() {
 
         {phase === 'shattering' && (
           <div key="shatter" className="absolute inset-0">
-            <GlassShatter
+            <GlassShatterCanvas
               width={rect.width}
               height={rect.height}
               originXPct={originRef.current.x}
               originYPct={originRef.current.y}
-              background={GLASS_BACKGROUND}
               onComplete={() => setPhase('done')}
             />
           </div>
